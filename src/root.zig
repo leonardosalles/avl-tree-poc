@@ -2,7 +2,7 @@ const std = @import("std");
 
 pub const Tree = @import("avl.zig").Tree;
 
-test "insere e encontra" {
+test "insert and find" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -16,7 +16,7 @@ test "insere e encontra" {
     try std.testing.expect(!tree.has(99));
 }
 
-test "remove elemento" {
+test "remove element" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -31,7 +31,7 @@ test "remove elemento" {
     try std.testing.expect(tree.has(5));
 }
 
-test "duplicatas sao ignoradas" {
+test "duplicates are ignored" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -43,7 +43,7 @@ test "duplicatas sao ignoradas" {
     try std.testing.expectEqual(@as(i32, 1), tree.height());
 }
 
-test "arvore fica balanceada" {
+test "tree remains balanced" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -51,10 +51,11 @@ test "arvore fica balanceada" {
         try tree.insert(@intCast(i));
     }
 
+    // AVL height is logarithmic; for 15 nodes, height should be <= 5
     try std.testing.expect(tree.height() <= 5);
 }
 
-test "remove raiz" {
+test "remove root" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -65,7 +66,7 @@ test "remove raiz" {
     try std.testing.expectEqual(@as(i32, 0), tree.height());
 }
 
-test "remove que nao existe nao quebra" {
+test "removing non-existent element does not crash" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
@@ -75,7 +76,7 @@ test "remove que nao existe nao quebra" {
     try std.testing.expect(tree.has(1));
 }
 
-test "arvore vazia" {
+test "empty tree" {
     var tree = Tree.init(std.testing.allocator);
     defer tree.deinit();
 
