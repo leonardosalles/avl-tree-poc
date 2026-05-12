@@ -19,28 +19,28 @@ pub fn main(init: std.process.Init) !void {
 
     const numbers = [_]i32{ 30, 10, 50, 5, 20, 40, 60, 1, 7 };
 
-    try out.print("Inserindo: ", .{});
+    try out.print("Inserting: ", .{});
     for (numbers) |n| {
         try tree.insert(n);
         try out.print("{d} ", .{n});
     }
     try out.print("\n", .{});
 
-    try out.print("Altura da arvore: {d}\n", .{tree.height()});
+    try out.print("Root height: {d}\n", .{tree.height()});
 
     const buscas = [_]i32{ 10, 40, 99 };
     for (buscas) |n| {
-        try out.print("Tem {d}? {s}\n", .{ n, if (tree.has(n)) "sim" else "nao" });
+        try out.print("Tree has {d}? {s}\n", .{ n, if (tree.has(n)) "yes" else "no" });
     }
 
-    try out.print("\nRemovendo 10 e 50...\n", .{});
+    try out.print("\nRemoving 10 e 50...\n", .{});
     tree.remove(10);
     tree.remove(50);
 
-    try out.print("Tem 10? {s}\n", .{if (tree.has(10)) "sim" else "nao"});
-    try out.print("Tem 50? {s}\n", .{if (tree.has(50)) "sim" else "nao"});
-    try out.print("Tem 30? {s}\n", .{if (tree.has(30)) "sim" else "nao"});
-    try out.print("Altura da arvore: {d}\n", .{tree.height()});
+    try out.print("Tree has 10? {s}\n", .{if (tree.has(10)) "sim" else "nao"});
+    try out.print("Tree has 50? {s}\n", .{if (tree.has(50)) "sim" else "nao"});
+    try out.print("Tree has 30? {s}\n", .{if (tree.has(30)) "sim" else "nao"});
+    try out.print("Tree height: {d}\n", .{tree.height()});
 
     try stdout_file_writer.flush();
 }
